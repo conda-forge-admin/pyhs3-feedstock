@@ -1,7 +1,7 @@
 context:
   name: pyhs3
   version: "0.5.0"
-  python_min: "3.10"
+  python_min: "3.12"
 
 package:
   name: ${{ name|lower }}
@@ -26,11 +26,25 @@ requirements:
     - python >=${{ python_min }}
     - rich
     - rustworkx
-    - pytensor >=2.33.0
+    - pytensor >=3.1.3
     - numpy
     - sympy
-    - pydantic
-    - hist
+    - pydantic >=2.12
+    - hist >=2.7.0
+    - pytensor-distributions >=0.2.0
+    - typer
+  extras:
+    plot:
+      - hist >=2.7.0
+      - matplotlib-base
+      - mplhep
+    graph:
+      - pydot
+      - graphviz
+    jax:
+      - jax >=0.10
+      - jaxlib
+      - python-flatbuffers
 
 tests:
   - python:
@@ -38,6 +52,8 @@ tests:
         - pyhs3
       pip_check: true
       python_version: ${{ python_min }}.*
+  - script:
+      - pyhs3 --help
 
 about:
   homepage: https://github.com/scipp-atlas/pyhs3

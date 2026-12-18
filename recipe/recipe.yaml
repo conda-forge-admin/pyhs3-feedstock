@@ -35,7 +35,7 @@ requirements:
     - typer
   extras:
     plot:
-      - hist >=2.7.0
+      - hist >=2.7.0  # no extras=plot yet
       - matplotlib-base
       - mplhep
     graph:
@@ -50,8 +50,10 @@ tests:
   - python:
       imports:
         - pyhs3
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
       pip_check: true
-      python_version: ${{ python_min }}.*
   - script:
       - pyhs3 --help
 

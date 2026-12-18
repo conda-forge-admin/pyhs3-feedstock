@@ -129,6 +129,20 @@ mamba repoquery depends pyhs3 --channel conda-forge
 </details>
 
 
+Optional Dependencies
+---------------------
+
+`pyhs3-feedstock` defines the following [CEP-44] optional
+dependency groups:
+
+| Install | Optional Dependencies |
+| --- | --- |
+| `pyhs3[extras=graph]` | `graphviz` `pydot` |
+| `pyhs3[extras=jax]` | `jax` `jaxlib` `python-flatbuffers` |
+| `pyhs3[extras=plot]` | `hist` `matplotlib-base` `mplhep` |
+
+[CEP-44]: https://github.com/conda/ceps/blob/main/cep-0044.md
+
 
 About conda-forge
 =================
